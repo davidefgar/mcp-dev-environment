@@ -1,0 +1,33 @@
+{
+  "mcpServers": {
+    "mcp-gateway": {
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "mcp/gateway"
+      ]
+    },
+    "elevenlabs": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@anthropic/mcp-server-elevenlabs"
+      ],
+      "env": {
+        "ELEVENLABS_API_KEY": "<your_key>"
+      }
+    },
+    "zapier": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@anthropic/mcp-server-zapier"
+      ],
+      "env": {
+        "ZAPIER_API_KEY": "<your_key>"
+      }
+    }
+  }
+}
