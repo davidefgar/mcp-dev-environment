@@ -27,3 +27,40 @@ Data Description:
 
 This data includes single family residential properties in probate in Harris County, Texas
 from the previous month to present, with executor contact information.
+
+## Setup
+
+Follow these steps to configure Claude Desktop with the MCP servers:
+
+### 1. Install Claude Desktop
+
+Download and install Claude Desktop from [claude.ai/download](https://claude.ai/download).
+
+### 2. Install Docker
+
+1. Download Docker Desktop from [docker.com](https://www.docker.com/products/docker-desktop/)
+2. Install and start Docker Desktop
+3. Verify the MCP gateway works by running:
+   ```bash
+   docker run --rm mcp/gateway --help
+   ```
+
+### 3. Copy Configuration File
+
+Copy `claude_desktop_config.json` to the Claude Desktop configuration directory:
+
+**Windows:**
+```powershell
+copy claude_desktop_config.json "%APPDATA%\Claude\claude_desktop_config.json"
+```
+
+**macOS:**
+```bash
+cp claude_desktop_config.json ~/Library/Application\ Support/Claude/claude_desktop_config.json
+```
+
+> **Note:** Replace the `<your_key>` placeholders in the config file with your actual API keys before copying.
+
+### 4. Restart Claude Desktop
+
+Quit Claude Desktop completely and reopen it. The MCP servers will be loaded automatically on startup. You can verify the servers are connected by checking the MCP server status in Claude Desktop's settings.
